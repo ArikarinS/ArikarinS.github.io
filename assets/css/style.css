@@ -170,3 +170,18 @@
 @media(max-width:1050px){.hero{grid-template-columns:1fr 1fr;gap:15px}.isometric-scene{transform:scale(.9);transform-origin:center}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.projects p{min-height:72px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.isometric-scene{height:360px;transform:none;margin:0 -12px}.scene-globe-wrap{width:178px;height:178px;top:3%}.orbit-track-a{width:330px;height:125px}.orbit-track-b{width:290px;height:180px}.orbit-track-c{width:350px;height:85px}.orbit-track-d{width:240px;height:220px}.orbit-item{width:40px;height:40px;font-size:1.25rem}.platform-base{width:300px;height:185px;bottom:25px}.platform-mid{width:175px;height:110px;bottom:59px}.support-core{bottom:75px;transform:translateX(-50%) scale(.82)}.iso-tile{width:54px;height:56px}.tile-cloud{left:3%;top:50%}.tile-data{right:3%;top:45%}.tile-security{right:12%;bottom:12%}.tile-workflow{left:12%;bottom:12%}.projects{grid-template-columns:1fr}.projects article .dashboard-preview{height:205px}.projects p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.scene-globe-wrap,.globe-surface,.orbit-track,.support-cube,.iso-tile,.isometric-scene:before{animation:none!important}.projects article{transition:none!important}}
+
+/* Low-contrast animated wireframe terrain behind the isometric scene */
+.terrain{position:absolute;z-index:0;left:-18%;width:136%;height:190px;bottom:10px;pointer-events:none;overflow:hidden;opacity:.72;mask-image:linear-gradient(to bottom,transparent 0%,black 24%,black 78%,transparent 100%)}
+.terrain:before{content:"";position:absolute;inset:-25% -8%;background:
+ repeating-linear-gradient(0deg,transparent 0 17px,#37dce04a 18px 19px),
+ repeating-linear-gradient(90deg,transparent 0 23px,#37dce047 24px 25px);
+ transform:perspective(320px) rotateX(61deg) rotateZ(-7deg) scale(1.2);
+ transform-origin:center bottom;filter:drop-shadow(0 0 5px #20d8e65c);animation:terrainFlow 12s ease-in-out infinite alternate}
+.terrain-back{bottom:57px;opacity:.42;transform:scaleY(.8)}
+.terrain-back:before{background:
+ repeating-linear-gradient(0deg,transparent 0 20px,#8a7bfa52 21px 22px),
+ repeating-linear-gradient(90deg,transparent 0 27px,#8a7bfa42 28px 29px);
+ transform:perspective(330px) rotateX(62deg) rotateZ(7deg) scale(1.15)}
+.terrain-front{bottom:-12px;z-index:2}
+@keyframes terrainFlow{from{translate:-1.5% 0}to{translate:1.5% -5px}}

@@ -3,111 +3,113 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 const host = document.querySelector("#earth-globe");
 const canvas = document.querySelector("#earth-canvas");
 if (host && canvas) {
-  const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(host.clientWidth, host.clientHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.setSize(host.clientWidth,host.clientHeight,false);
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.25;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0, 5.15);
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+    camera.position.set(0,0,6.25);
+    scene.add(new THREE.AmbientLight(0x9abbd5,1.5));
+    const key=new THREE.PointLight(0x35f4e5,3.2,12);key.position.set(-2.8,2.8,4);scene.add(key);
+    const fill=new THREE.PointLight(0x527cff,2.2,10);fill.position.set(3,-1,2);scene.add(fill);
+    const back=new THREE.PointLight(0x8a4dff,2.8,10);back.position.set(0,2,-3);scene.add(back);
 
-    scene.add(new THREE.AmbientLight(0x8baac8, 1.05));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.5);
-    sun.position.set(-3, 2, 4);
-    scene.add(sun);
-    const rim = new THREE.PointLight(0x36d9df, 1.7, 12);
-    rim.position.set(3, -1, -3);
-    scene.add(rim);
+    const starGeo=new THREE.BufferGeometry(),starPos=[];
+    for(let i=0;i<380;i++){const r=5+Math.random()*7,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);starPos.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a));}
+    starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
+    const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9acbdf,size:.018,transparent:true,opacity:.7}));scene.add(stars);
 
-    const earthGroup = new THREE.Group();
-    earthGroup.rotation.z = THREE.MathUtils.degToRad(-13);
-    scene.add(earthGroup);
+    const system=new THREE.Group();system.rotation.z=-.12;scene.add(system);
+    const core=new THREE.Group();system.add(core);
 
-    const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
-    const earthTexture = await loader.loadAsync("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
-    earthTexture.colorSpace = THREE.SRGBColorSpace;
-    earthTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const crystal=new THREE.Mesh(new THREE.BoxGeometry(1.48,1.48,1.48),new THREE.MeshPhysicalMaterial({color:0x0c7890,metalness:.42,roughness:.16,transmission:.12,transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.08,emissive:0x063b54,emissiveIntensity:.8}));
+    crystal.rotation.set(.48,.62,.28);core.add(crystal);
+    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(crystal.geometry),new THREE.LineBasicMaterial({color:0x72fff0,transparent:true,opacity:.95}));
+    edges.rotation.copy(crystal.rotation);core.add(edges);
 
-    const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1.48, 96, 96),
-      new THREE.MeshPhongMaterial({ map: earthTexture, shininess: 18, specular: new THREE.Color(0x345b78) })
-    );
-    earthGroup.add(earth);
-
-    const atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.53, 64, 64),
-      new THREE.ShaderMaterial({
-        vertexShader: `varying vec3 vNormal; varying vec3 vViewPosition; void main(){vNormal=normalize(normalMatrix*normal);vec4 mvPosition=modelViewMatrix*vec4(position,1.0);vViewPosition=-mvPosition.xyz;gl_Position=projectionMatrix*mvPosition;}`,
-        fragmentShader: `varying vec3 vNormal; varying vec3 vViewPosition; void main(){float intensity=pow(0.72-dot(normalize(vNormal),normalize(vViewPosition)),2.2);gl_FragColor=vec4(0.20,0.78,0.92,1.0)*intensity*0.72;}`,
-        blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
-      })
-    );
-    earthGroup.add(atmosphere);
-
-    const starsGeometry = new THREE.BufferGeometry();
-    const starPositions = [];
-    for (let i=0;i<450;i++) {
-      const radius=4.5+Math.random()*7;
-      const theta=Math.random()*Math.PI*2;
-      const phi=Math.acos(2*Math.random()-1);
-      starPositions.push(radius*Math.sin(phi)*Math.cos(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.sin(theta));
+    function labelTexture(text,sub,color="#68fff0"){
+      const c=document.createElement("canvas");c.width=512;c.height=512;
+      const x=c.getContext("2d");
+      x.clearRect(0,0,512,512);
+      x.shadowColor=color;x.shadowBlur=32;
+      const g=x.createLinearGradient(50,50,460,460);g.addColorStop(0,"#143e59");g.addColorStop(.5,"#101b3c");g.addColorStop(1,"#29204d");
+      x.fillStyle=g;x.beginPath();x.roundRect(48,48,416,416,76);x.fill();
+      x.shadowBlur=0;x.lineWidth=5;x.strokeStyle=color;x.stroke();
+      x.fillStyle="#f2ffff";x.textAlign="center";x.textBaseline="middle";
+      x.font="bold 190px Arial";x.fillText(text,256,sub?218:258);
+      if(sub){x.fillStyle=color;x.font="bold 52px Arial";x.fillText(sub,256,365);}
+      const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
     }
-    starsGeometry.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
-    const stars = new THREE.Points(starsGeometry,new THREE.PointsMaterial({color:0x9dc9e9,size:0.018,transparent:true,opacity:0.65}));
-    scene.add(stars);
+    const btcCanvas=document.createElement("canvas");btcCanvas.width=512;btcCanvas.height=512;
+    const bx=btcCanvas.getContext("2d");
+    const bg=bx.createRadialGradient(256,210,20,256,256,250);bg.addColorStop(0,"#fff1b1");bg.addColorStop(.35,"#f6a623");bg.addColorStop(1,"#a84b08");
+    bx.fillStyle=bg;bx.beginPath();bx.arc(256,256,220,0,Math.PI*2);bx.fill();
+    bx.lineWidth=8;bx.strokeStyle="#ffe8a0";bx.stroke();
+    bx.fillStyle="#fff8dc";bx.textAlign="center";bx.textBaseline="middle";bx.font="bold 300px Arial";bx.fillText("₿",256,270);
+    const btcTexture=new THREE.CanvasTexture(btcCanvas);btcTexture.colorSpace=THREE.SRGBColorSpace;
+    const coin=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.14,64),new THREE.MeshPhysicalMaterial({map:btcTexture,metalness:.55,roughness:.22,emissive:0x8c4d09,emissiveIntensity:.35}));
+    coin.rotation.x=Math.PI/2;core.add(coin);
+    const coinRim=new THREE.Mesh(new THREE.TorusGeometry(.57,.035,12,80),new THREE.MeshBasicMaterial({color:0xffd36b}));coin.add(coinRim);
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(1.12,48,48),new THREE.MeshBasicMaterial({color:0x08d9d4,transparent:true,opacity:.055,side:THREE.BackSide}));core.add(halo);
 
-    const orbitGroup = new THREE.Group();
-    scene.add(orbitGroup);
-    const orbitMaterial = new THREE.MeshBasicMaterial({color:0x63d9ca,transparent:true,opacity:0.58});
-    const orbit = new THREE.Mesh(new THREE.TorusGeometry(2.05,0.004,6,180),orbitMaterial);
-    orbit.rotation.set(THREE.MathUtils.degToRad(66),THREE.MathUtils.degToRad(22),THREE.MathUtils.degToRad(-24));
-    orbitGroup.add(orbit);
-    const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(2.28,0.003,6,180),new THREE.MeshBasicMaterial({color:0xa79aff,transparent:true,opacity:0.5}));
-    orbit2.rotation.set(THREE.MathUtils.degToRad(22),THREE.MathUtils.degToRad(72),THREE.MathUtils.degToRad(38));
-    orbitGroup.add(orbit2);
-    const satellite = new THREE.Mesh(new THREE.SphereGeometry(0.045,16,16),new THREE.MeshBasicMaterial({color:0x75fff0}));
-    satellite.position.set(2.05,0,0);
-    orbit.add(satellite);
+    const orbitSpecs=[
+      {r:2.0,tilt:[.95,.2,.35],speed:.48,color:0x55f4e5,items:[["Ξ","ETH"],["◎","SOL"],["X","XRP"]]},
+      {r:2.38,tilt:[.25,1.05,-.48],speed:-.32,color:0x9b83ff,items:[["⬡","POL"],["⬡","LINK"]]},
+      {r:1.78,tilt:[1.3,-.55,.9],speed:.66,color:0x54aaff,items:[["A","ADA"],["D","DOT"]]}
+    ];
+    const orbitGroups=[];
+    for(const spec of orbitSpecs){
+      const ringGroup=new THREE.Group();ringGroup.rotation.set(...spec.tilt);system.add(ringGroup);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(spec.r,.006,6,180),new THREE.MeshBasicMaterial({color:spec.color,transparent:true,opacity:.55}));ringGroup.add(ring);
+      const satellites=[];
+      spec.items.forEach((item,index)=>{
+        const material=new THREE.MeshBasicMaterial({map:labelTexture(item[0],item[1],spec.color===0x9b83ff?"#b6a4ff":"#65fff0"),transparent:true});
+        const badge=new THREE.Mesh(new THREE.PlaneGeometry(.56,.56),material);
+        const holder=new THREE.Group();holder.add(badge);ringGroup.add(holder);
+        const glow=new THREE.Sprite(new THREE.SpriteMaterial({color:spec.color,transparent:true,opacity:.24,blending:THREE.AdditiveBlending}));
+        glow.scale.set(.9,.9,1);holder.add(glow);
+        satellites.push({holder,badge,angle:(Math.PI*2*index/spec.items.length)+(spec.items.length===2?.6:0)});
+      });
+      orbitGroups.push({group:ringGroup,satellites,speed:spec.speed,r:spec.r});
+    }
 
-    const pointer = {x:0,y:0,targetX:0,targetY:0};
-    host.addEventListener("pointermove",event=>{
-      const rect=host.getBoundingClientRect();
-      pointer.targetY=((event.clientX-rect.left)/rect.width-0.5)*0.22;
-      pointer.targetX=((event.clientY-rect.top)/rect.height-0.5)*0.16;
-    });
-    host.addEventListener("pointerleave",()=>{pointer.targetX=0;pointer.targetY=0;});
-
-    const resize=()=>{
-      const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-    };
+    const pointer={x:0,y:0,tx:0,ty:0};
+    host.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();pointer.ty=((e.clientX-r.left)/r.width-.5)*.3;pointer.tx=((e.clientY-r.top)/r.height-.5)*.22;});
+    host.addEventListener("pointerleave",()=>{pointer.tx=0;pointer.ty=0;});
+    const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
     new ResizeObserver(resize).observe(host);
     const clock=new THREE.Clock();
-    let raf=0;
-    const animate=()=>{
-      if (motionAllowed) raf=requestAnimationFrame(animate);
-      const t=clock.getDelta();
-      earth.rotation.y+=motionAllowed ? t*0.105 + pointer.y*0.02 : 0;
-      pointer.x+=(pointer.targetX-pointer.x)*0.035;
-      pointer.y+=(pointer.targetY-pointer.y)*0.035;
-      earthGroup.rotation.x=pointer.x;
-      orbitGroup.rotation.y+=t*0.11;
-      orbitGroup.rotation.x+=t*0.025;
-      stars.rotation.y+=t*0.003;
+    function render(){
+      const dt=Math.min(clock.getDelta(),.04);
+      pointer.x+=(pointer.tx-pointer.x)*.035;pointer.y+=(pointer.ty-pointer.y)*.035;
+      system.rotation.y=pointer.y;
+      system.rotation.x=pointer.x;
+      if(!reducedMotion){
+        core.rotation.y+=dt*.22;
+        core.rotation.x+=dt*.08;
+        crystal.rotation.y+=dt*.12;
+        edges.rotation.y=crystal.rotation.y;
+        coin.rotation.z+=dt*.12;
+        orbitGroups.forEach(o=>{
+          o.group.rotation.y+=dt*o.speed;
+          o.group.rotation.z+=dt*o.speed*.17;
+          o.satellites.forEach(s=>{
+            s.angle+=dt*o.speed;
+            s.holder.position.set(Math.cos(s.angle)*o.r,Math.sin(s.angle)*o.r,0);
+            s.badge.lookAt(camera.position);
+          });
+        });
+        stars.rotation.y+=dt*.003;
+        requestAnimationFrame(render);
+      }
       renderer.render(scene,camera);
-    };
-    animate();
-    if (motionAllowed) document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);}else{clock.getDelta();animate();}});
-  } catch (error) {
-    console.error("Earth renderer could not start:",error);
-    host.classList.add("globe-fallback");
-  }
-} else if (host) {
-  host.classList.add("globe-fallback");
+    }
+    render();
+  }catch(error){console.error("Web3 orbital scene failed:",error);host.classList.add("globe-fallback");}
 }

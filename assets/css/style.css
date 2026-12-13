@@ -112,3 +112,8 @@
 .simple-visual-footer{margin-top:20px}
 @media(max-width:900px){.hero-visual.simple-hero-visual{min-height:420px;padding:28px}}
 @media(max-width:680px){.hero-visual.simple-hero-visual{min-height:0;margin-top:28px;padding:25px 22px}.simple-visual-title{font-size:3.8rem;margin:25px 0 18px}.simple-visual-list>div{padding:13px 0}}
+
+
+/* Restore the original text-led hero layout: no 3D, canvas, globe or illustration. */
+.hero{grid-template-columns:minmax(0,1fr)!important;max-width:920px}
+.hero-copy{max-width:820px}

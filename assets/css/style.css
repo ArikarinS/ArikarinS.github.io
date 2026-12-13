@@ -82,3 +82,33 @@
 .hero-visual .globe::before,.hero-visual .globe::after{content:none!important;display:none!important}
 @media(max-width:900px){.hero-visual .globe{height:410px!important}}
 @media(max-width:680px){.hero-visual .globe{height:340px!important}}
+
+
+/* Minimal hero visual: typography and clear capability hierarchy, no 3D/canvas. */
+.hero-visual.simple-hero-visual{
+  position:relative;min-height:470px;height:auto;display:flex;flex-direction:column;
+  justify-content:center;padding:36px 34px 30px;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 92%,#123b48),var(--bg-soft) 68%);
+  box-shadow:var(--shadow);
+}
+.simple-hero-visual:before{
+  content:"";position:absolute;width:340px;height:340px;right:-145px;top:-165px;
+  border:1px solid #62d9ca35;border-radius:50%;
+  box-shadow:0 0 0 34px #62d9ca0b,0 0 0 70px #a79aff0a;
+  pointer-events:none;
+}
+.simple-visual-top,.simple-visual-footer{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.56rem;letter-spacing:.13em}
+.simple-visual-top{justify-content:space-between}
+.simple-visual-title{position:relative;margin:30px 0 22px;font-size:clamp(3.2rem,5.3vw,5.1rem);font-weight:800;line-height:.92;letter-spacing:-.085em}
+.simple-visual-title span{color:var(--teal)}
+.simple-visual-rule{height:1px;background:linear-gradient(90deg,var(--teal),var(--violet),transparent);opacity:.65}
+.simple-visual-list{display:grid;gap:0}
+.simple-visual-list>div{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.simple-visual-number{font-size:.62rem;color:var(--teal)}
+.simple-visual-list strong,.simple-visual-list small{display:block}
+.simple-visual-list strong{font-size:.78rem}
+.simple-visual-list small{margin-top:3px;font-size:.63rem;color:var(--muted)}
+.simple-visual-footer{margin-top:20px}
+@media(max-width:900px){.hero-visual.simple-hero-visual{min-height:420px;padding:28px}}
+@media(max-width:680px){.hero-visual.simple-hero-visual{min-height:0;margin-top:28px;padding:25px 22px}.simple-visual-title{font-size:3.8rem;margin:25px 0 18px}.simple-visual-list>div{padding:13px 0}}

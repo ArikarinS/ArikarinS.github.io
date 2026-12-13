@@ -19,3 +19,30 @@ document.addEventListener("click",event=>{
   target.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
   if(history.replaceState)history.replaceState(null,"", "#"+id);
 });
+
+
+/* Subtle scroll-reactive ambient elements */
+(function initScrollFloaters(){
+  if(document.querySelector(".scroll-float-layer"))return;
+  const layer=document.createElement("div");
+  layer.className="scroll-float-layer";
+  layer.setAttribute("aria-hidden","true");
+  layer.innerHTML='<span class="float-orb float-orb-a"></span><span class="float-orb float-orb-b"></span><span class="float-ring float-ring-a"></span><span class="float-ring float-ring-b"></span><span class="float-cross"></span>';
+  document.body.appendChild(layer);
+  const items=[...layer.children];
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ticking=false;
+  const update=()=>{
+    const y=window.scrollY||0;
+    items.forEach((item,index)=>{
+      const speed=[0.12,-0.075,0.045,-0.035,0.09][index];
+      const drift=Math.max(-90,Math.min(90,y*speed));
+      item.style.setProperty("--scroll-drift",drift+"px");
+    });
+    ticking=false;
+  };
+  if(!reduced){
+    window.addEventListener("scroll",()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}},{passive:true});
+    update();
+  }
+})();

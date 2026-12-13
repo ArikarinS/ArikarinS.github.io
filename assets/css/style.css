@@ -161,3 +161,21 @@
 @media(min-width:1600px){
   .hero{background-position:center,65% center!important}
 }
+
+
+/* Ambient floating accents: restrained, edge-positioned and scroll-reactive. */
+.scroll-float-layer{position:fixed;inset:76px 0 0;z-index:0;overflow:hidden;pointer-events:none;contain:layout paint}
+.float-orb,.float-ring,.float-cross{position:absolute;display:block;will-change:transform;transform:translate3d(0,var(--scroll-drift,0px),0)}
+.float-orb{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px 5px color-mix(in srgb,var(--teal) 32%,transparent);opacity:.48}
+.float-orb-a{top:18%;left:5.5%}
+.float-orb-b{top:68%;right:7%;width:5px;height:5px;background:var(--blue);opacity:.4}
+.float-ring{width:90px;height:90px;border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);border-radius:50%;opacity:.34}
+.float-ring-a{top:38%;right:-42px}
+.float-ring-b{top:82%;left:-54px;width:120px;height:120px;border-color:color-mix(in srgb,var(--violet) 24%,transparent)}
+.float-cross{top:54%;left:8%;width:13px;height:13px;opacity:.3}
+.float-cross:before,.float-cross:after{content:"";position:absolute;background:var(--teal);border-radius:2px}
+.float-cross:before{width:13px;height:1px;top:6px}
+.float-cross:after{height:13px;width:1px;left:6px}
+body.light .float-orb,body.light .float-cross{opacity:.22}
+@media(max-width:680px){.float-ring{opacity:.18}.float-orb-a{left:3%}.float-orb-b{right:3%}.float-cross{left:3%}}
+@media(prefers-reduced-motion:reduce){.scroll-float-layer{display:none}.float-orb,.float-ring,.float-cross{will-change:auto}}

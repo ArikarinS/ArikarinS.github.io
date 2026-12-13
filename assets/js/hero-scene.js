@@ -14,12 +14,12 @@ if(host&&canvas){
   renderer.toneMappingExposure=1.15;
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);
-  camera.position.set(0,2.0,10.8);
+  camera.position.set(0,2.0,10.0);
   camera.lookAt(0,.15,0);
   scene.add(new THREE.AmbientLight(0x8bbbd0,1.15));
-  const key=new THREE.PointLight(0x52e8df,42,18);key.position.set(-3,4,4);scene.add(key);
-  const violet=new THREE.PointLight(0x826cff,28,15);violet.position.set(4,-1,-2);scene.add(violet);
-  const group=new THREE.Group();scene.add(group);
+  const key=new THREE.PointLight(0x52e8df,48,20);key.position.set(-3,4,4);scene.add(key);
+  const violet=new THREE.PointLight(0x826cff,32,17);violet.position.set(4,-1,-2);scene.add(violet);
+  const group=new THREE.Group();group.scale.setScalar(1.08);scene.add(group);
   const globe=new THREE.Group();globe.position.set(0,1.15,0);group.add(globe);
   const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.52,64,48),new THREE.MeshPhysicalMaterial({color:0x0b718b,metalness:.36,roughness:.27,transparent:true,opacity:.94,clearcoat:1,clearcoatRoughness:.18}));
   globe.add(sphere);

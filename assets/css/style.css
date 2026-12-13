@@ -86,3 +86,6 @@
 .projects article>small,.projects h3,.projects p,.projects article>a,.projects article>.status{margin-left:22px;margin-right:22px}
 @media(max-width:760px){.globe-art{height:320px;overflow:hidden}.globe{width:170px;height:170px}.globe-orbit{width:280px}.orbit-two{width:250px}.orbit-three{width:300px}.chain-node{width:42px;height:42px}.node-eth{left:2%}.node-link{right:2%}.projects{grid-template-columns:1fr}.dashboard-preview{height:205px}}
 @media(prefers-reduced-motion:reduce){.globe-orbit{animation:none!important}}
+
+/* Keep orbital connection markers clean despite the legacy hero label styles */
+.globe-orbit i{padding:0!important;background:#c4ffff!important;border:0!important;border-radius:50%;font-size:0!important;box-shadow:0 0 15px 4px #45f9e6!important}

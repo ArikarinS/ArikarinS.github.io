@@ -204,3 +204,34 @@ body.light .scene-vignette{background:radial-gradient(ellipse at 50% 49%,transpa
 .fallback-globe{width:min(48vw,280px);aspect-ratio:1;border-radius:50%;border:1px solid #75e9ed;background:repeating-linear-gradient(0deg,transparent 0 22px,#75e9ed35 23px 24px),repeating-linear-gradient(90deg,transparent 0 22px,#75e9ed35 23px 24px),radial-gradient(circle at 35% 28%,#4ab9b9,#0a304a 65%,#061322);box-shadow:0 0 60px #24c8d65c,inset -25px -15px 35px #020815}
 .fallback-orbit{position:absolute;width:90%;height:34%;border:1px solid #55d4c477;border-radius:50%;transform:rotate(-24deg)}
 .fallback-orbit.orbit-two{width:76%;height:52%;border-color:#8b7cff88;transform:rotate(55deg)}
+
+
+/* Refinement pass: give the 3D centerpiece more presence and restore project readability */
+@media(min-width:1061px){
+  .hero{grid-template-columns:1fr 1fr;gap:18px}
+  .isometric-scene{height:560px}
+}
+@media(min-width:761px){
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .projects article .dashboard-preview{height:218px;padding:14px 15px 20px}
+  .projects article>small,.projects h3,.projects p,.projects article>a,.projects article>.status{margin-left:20px;margin-right:20px}
+  .projects article>small{font-size:.56rem;letter-spacing:.08em}
+  .projects h3{font-size:1.2rem;line-height:1.35}
+  .projects p{font-size:.8rem;line-height:1.65;min-height:78px}
+  .projects article>a{font-size:.72rem}
+  .projects article .mock-layout{grid-template-columns:82px 1fr;gap:10px}
+  .projects article .mock-side{font-size:.5rem;gap:9px}
+  .projects article .mock-kpis b,.projects article .store-kpis b{font-size:1rem}
+  .projects article .ticket-list div{grid-template-columns:42px 1fr 36px;font-size:.53rem;padding:7px 6px}
+  .projects article .classifier-box{padding:11px;margin-top:12px}
+  .projects article .classifier-box p{font-size:.64rem;min-height:0;margin:7px 0 9px}
+  .projects article .mock-top{font-size:.67rem}
+  .projects article .mock-top span{font-size:.48rem}
+}
+@media(max-width:1050px) and (min-width:761px){
+  .isometric-scene{height:490px;transform:scale(.96);transform-origin:center}
+}
+@media(max-width:760px){
+  .isometric-scene{height:410px}
+  .projects article .dashboard-preview{height:218px}
+}

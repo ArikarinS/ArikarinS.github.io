@@ -63,3 +63,22 @@
 .hero-visual .orbit{z-index:2}
 @media(max-width:680px){.hero-visual .globe{width:min(70%,285px)}}
 @media(prefers-reduced-motion:reduce){.hero-visual .globe{animation:none!important}}
+
+
+/* Clean Web3 orbital hero: remove legacy globe/planet styling */
+.hero-visual .globe{
+  width:min(100%,560px)!important;
+  height:500px!important;
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  isolation:auto!important;
+  transform:none!important;
+  animation:none!important;
+}
+#earth-canvas{width:100%;height:100%;border-radius:0!important}
+.hero-visual .globe::before,.hero-visual .globe::after{content:none!important;display:none!important}
+@media(max-width:900px){.hero-visual .globe{height:410px!important}}
+@media(max-width:680px){.hero-visual .globe{height:340px!important}}

@@ -42,10 +42,11 @@ if(host&&canvas){
     cx.lineWidth=12;cx.strokeStyle="#ffe6a0";cx.stroke();
     cx.fillStyle="#fff9e8";cx.textAlign="center";cx.textBaseline="middle";cx.font="bold 300px Arial";cx.fillText("₿",256,270);
     const coinTex=new THREE.CanvasTexture(coinCanvas);coinTex.colorSpace=THREE.SRGBColorSpace;
-    const coin=new THREE.Mesh(new THREE.CircleGeometry(.43,64),new THREE.MeshBasicMaterial({map:coinTex}));
-    coin.position.z=.78;center.add(coin);
-    const coinEdge=new THREE.Mesh(new THREE.TorusGeometry(.435,.025,10,72),new THREE.MeshBasicMaterial({color:0xffd778}));
-    coinEdge.position.z=.79;center.add(coinEdge);
+    const logo=new THREE.Group();stage.add(logo);
+    const coin=new THREE.Mesh(new THREE.CircleGeometry(.43,64),new THREE.MeshBasicMaterial({map:coinTex,depthTest:false}));
+    coin.position.z=1.05;logo.add(coin);
+    const coinEdge=new THREE.Mesh(new THREE.TorusGeometry(.435,.025,10,72),new THREE.MeshBasicMaterial({color:0xffd778,depthTest:false}));
+    coinEdge.position.z=1.06;logo.add(coinEdge);
 
     // Soft, restrained centre glow.
     const glowCanvas=document.createElement("canvas");glowCanvas.width=128;glowCanvas.height=128;
@@ -98,9 +99,8 @@ if(host&&canvas){
     function draw(){
       const dt=Math.min(clock.getDelta(),.04);
       pointer.x+=(pointer.tx-pointer.x)*.04;pointer.y+=(pointer.ty-pointer.y)*.04;
-      stage.rotation.x=pointer.x;stage.rotation.y=pointer.y;
+      stage.rotation.x=pointer.x;stage.rotation.y=pointer.y;logo.rotation.x=pointer.x;logo.rotation.y=pointer.y;
       if(!reduced){
-        center.rotation.y+=dt*.17;
         glass.rotation.y+=dt*.12;
         wire.rotation.y=glass.rotation.y;
         orbits.forEach(o=>{
@@ -109,7 +109,7 @@ if(host&&canvas){
           o.tokens.forEach(t=>{
             t.angle+=dt*o.speed;
             t.card.position.set(Math.cos(t.angle)*o.radius,Math.sin(t.angle)*o.radius,0);
-            t.card.quaternion.copy(camera.quaternion);
+            t.card.lookAt(camera.position);
           });
         });
         requestAnimationFrame(draw);

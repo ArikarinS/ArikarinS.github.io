@@ -13,7 +13,7 @@ if(host&&canvas){
     renderer.toneMappingExposure=1.3;
 
     const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+    const camera=new THREE.PerspectiveCamera(38,1,.1,100);
     camera.position.set(0,0,8.4);
     scene.add(new THREE.AmbientLight(0xa9c9dd,1.5));
     const key=new THREE.PointLight(0x37fff0,3.8,16);key.position.set(-3,3,5);scene.add(key);
@@ -57,18 +57,18 @@ if(host&&canvas){
       const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
     }
     const specs=[
-      {r:1.72,tilt:[.48,.12,.18],speed:.24,items:[["Ξ","ETH","#61e9ff"],["◎","SOL","#b5a0ff"],["X","XRP","#79d9ff"]]},
-      {r:2.02,tilt:[-.28,.62,-.25],speed:-.18,items:[["P","POL","#b69aff"],["A","ADA","#65dfff"]]},
-      {r:1.88,tilt:[.88,-.38,.48],speed:.30,items:[["D","DOT","#eea0ff"],["⬡","LINK","#91a4ff"]]}
+      {r:1.42,tilt:[.42,.10,.12],speed:.20,items:[["Ξ","ETH","#61e9ff"],["◎","SOL","#b5a0ff"],["X","XRP","#79d9ff"]]},
+      {r:1.68,tilt:[-.20,.48,-.18],speed:-.15,items:[["P","POL","#b69aff"],["A","ADA","#65dfff"]]},
+      {r:1.55,tilt:[.72,-.30,.38],speed:.24,items:[["D","DOT","#eea0ff"],["⬡","LINK","#91a4ff"]]}
     ];
     const orbitObjects=[];
     for(const spec of specs){
       const orbit=new THREE.Group();orbit.rotation.set(...spec.tilt);root.add(orbit);
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(spec.r,.008,6,220),new THREE.MeshBasicMaterial({color:0x60dccc,transparent:true,opacity:.48}));
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(spec.r,.005,6,220),new THREE.MeshBasicMaterial({color:0x60dccc,transparent:true,opacity:.34}));
       orbit.add(ring);
       const tokens=spec.items.map((item,index)=>{
         const material=new THREE.MeshBasicMaterial({map:tokenTexture(...item),transparent:true,side:THREE.DoubleSide,depthWrite:false});
-        const card=new THREE.Mesh(new THREE.PlaneGeometry(.48,.48),material);
+        const card=new THREE.Mesh(new THREE.PlaneGeometry(.40,.40),material);
         scene.add(card);
         return {card,angle:index*Math.PI*2/spec.items.length+.25};
       });

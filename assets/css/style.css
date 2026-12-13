@@ -8,3 +8,43 @@
 .hero-visual .globe{translate:var(--pointer-x) var(--pointer-y);transition:translate .18s ease-out}
 @media(max-width:680px){.product-art{height:235px}}
 @media(prefers-reduced-motion:reduce){.hero-visual .globe{transition:none}}
+
+
+/* Futuristic Earth: the sphere stays spherical while its mapped surface moves eastward. */
+.globe{
+  overflow:hidden;
+  isolation:isolate;
+  transform:rotate(-18deg);
+  animation:globe-float 8s ease-in-out infinite;
+  background:radial-gradient(circle at 30% 24%,#9ef7ed 0,#276f91 19%,#102b50 58%,#061020 100%);
+  box-shadow:inset -30px -18px 48px #020713d9,inset 9px 8px 24px #b0fff055,0 0 30px #36c9cf38,0 0 85px #277de044;
+}
+.globe-surface{
+  position:absolute;inset:0;width:200%;height:100%;display:flex;
+  animation:earth-axial-spin 34s linear infinite;
+  filter:drop-shadow(0 0 5px #70f4e78a);
+}
+.globe-map{position:relative;flex:0 0 50%;height:100%;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 25px,#75e8e044 26px 27px),
+    repeating-linear-gradient(90deg,transparent 0 35px,#75e8e033 36px 37px);
+}
+.globe-continent{position:absolute;background:linear-gradient(145deg,#b4ffe0 0%,#49cbb5 48%,#167d91 100%);opacity:.92;filter:drop-shadow(0 0 7px #6fffe7a0)}
+.continent-a{left:9%;top:15%;width:29%;height:38%;clip-path:polygon(18% 0,67% 4%,100% 31%,78% 49%,88% 72%,55% 100%,36% 76%,12% 67%,0 32%)}
+.continent-b{left:29%;top:49%;width:20%;height:37%;clip-path:polygon(16% 0,82% 9%,100% 39%,71% 67%,51% 100%,28% 80%,0 35%)}
+.continent-c{left:56%;top:18%;width:35%;height:42%;clip-path:polygon(0 20%,25% 0,55% 8%,72% 0,100% 27%,84% 55%,95% 80%,61% 100%,43% 78%,21% 86%,12% 56%)}
+.continent-d{left:72%;top:62%;width:16%;height:22%;clip-path:polygon(20% 0,85% 9%,100% 55%,55% 100%,0 66%)}
+.continent-e{left:44%;top:7%;width:12%;height:15%;clip-path:polygon(0 20%,48% 0,100% 30%,72% 100%,25% 80%)}
+.globe-grid{inset:0;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 25px,#a7fff04a 26px 27px);transform:none;mask-image:radial-gradient(ellipse,black 48%,transparent 74%)}
+.globe-latitudes{position:absolute;z-index:3;inset:-2% 15%;border-left:1px solid #9bfff05c;border-right:1px solid #9bfff05c;border-radius:50%;box-shadow:inset 20px 0 0 -19px #9bfff052,inset -20px 0 0 -19px #9bfff052,inset 48px 0 0 -47px #9bfff04a,inset -48px 0 0 -47px #9bfff04a;pointer-events:none}
+.globe-shine{z-index:4;background:linear-gradient(112deg,transparent 25%,#caffff20 46%,transparent 61%),radial-gradient(ellipse at 70% 76%,transparent 42%,#020817b8 100%)}
+.globe-atmosphere{position:absolute;z-index:5;inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 2px #a4fff064,inset 0 0 22px 4px #45d9e45e,0 0 18px #5debe86b;pointer-events:none}
+.orbit{animation:orbital-revolution 18s linear infinite}
+.orbit-b{animation-duration:24s;animation-direction:reverse}
+.orbit-c{animation-duration:30s}
+.orbit-satellite{position:absolute;width:7px;height:7px;top:50%;left:4%;border-radius:50%;background:#a7fff7;box-shadow:0 0 12px 4px #62d9ca}
+.hero-visual .globe{translate:var(--pointer-x) var(--pointer-y);transition:translate .18s ease-out}
+@keyframes earth-axial-spin{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes orbital-revolution{from{rotate:0deg}to{rotate:360deg}}
+@media(max-width:680px){.globe{width:min(62%,250px)}}
+@media(prefers-reduced-motion:reduce){.globe-surface,.orbit{animation:none!important}.hero-visual .globe{transition:none}}

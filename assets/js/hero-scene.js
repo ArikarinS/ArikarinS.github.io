@@ -4,7 +4,7 @@ const host=document.querySelector('.isometric-scene');
 const canvas=document.querySelector('#hero-canvas');
 if(host&&canvas){
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let renderer,scene,camera,frame=0,observer;
+ let renderer,scene,camera,frame=0,observer;\n let pointerX=0,pointerY=0,targetX=0,targetY=0,dragging=false,lastX=0,lastY=0;
  try{
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));

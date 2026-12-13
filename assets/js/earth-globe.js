@@ -13,8 +13,8 @@ if(host&&canvas){
     renderer.toneMappingExposure=1.3;
 
     const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(34,1,.1,100);
-    camera.position.set(0,0,8);
+    const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+    camera.position.set(0,0,8.4);
     scene.add(new THREE.AmbientLight(0xa9c9dd,1.5));
     const key=new THREE.PointLight(0x37fff0,3.8,16);key.position.set(-3,3,5);scene.add(key);
     const violet=new THREE.PointLight(0x8c6bff,2.8,14);violet.position.set(3,-2,3);scene.add(violet);
@@ -26,7 +26,7 @@ if(host&&canvas){
 
     const root=new THREE.Group();scene.add(root);
     // Central faceted glass cube, kept visually secondary to the Bitcoin mark.
-    const cubeGeo=new THREE.BoxGeometry(1.45,1.45,1.45);
+    const cubeGeo=new THREE.BoxGeometry(1.12,1.12,1.12);
     const cube=new THREE.Mesh(cubeGeo,new THREE.MeshPhysicalMaterial({color:0x087f9c,metalness:.25,roughness:.16,transparent:true,opacity:.18,transmission:.35,thickness:.6,clearcoat:1,side:THREE.DoubleSide}));
     cube.rotation.set(.42,.58,.18);root.add(cube);
     const edges=new THREE.LineSegments(new THREE.EdgesGeometry(cubeGeo),new THREE.LineBasicMaterial({color:0x70fff0,transparent:true,opacity:.8}));
@@ -42,9 +42,9 @@ if(host&&canvas){
     ctx.fillStyle="#fffdf5";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 310px Arial";ctx.fillText("₿",256,267);
     const tex=new THREE.CanvasTexture(coinCanvas);tex.colorSpace=THREE.SRGBColorSpace;
     const coin=new THREE.Mesh(new THREE.CircleGeometry(.52,72),new THREE.MeshBasicMaterial({map:tex,depthTest:false}));
-    coin.position.set(0,0,1.18);root.add(coin);
+    coin.position.set(0,0,1.05);root.add(coin);
     const rim=new THREE.Mesh(new THREE.TorusGeometry(.535,.025,10,80),new THREE.MeshBasicMaterial({color:0xffd36b,depthTest:false}));
-    rim.position.set(0,0,1.19);root.add(rim);
+    rim.position.set(0,0,1.06);root.add(rim);
 
     function tokenTexture(symbol,label,accent){
       const c=document.createElement("canvas");c.width=512;c.height=512;
@@ -57,9 +57,9 @@ if(host&&canvas){
       const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
     }
     const specs=[
-      {r:2.55,tilt:[.75,.1,.25],speed:.34,items:[["Ξ","ETH","#61e9ff"],["◎","SOL","#b5a0ff"],["X","XRP","#79d9ff"]]},
-      {r:2.95,tilt:[-.35,.8,-.35],speed:-.24,items:[["P","POL","#b69aff"],["A","ADA","#65dfff"]]},
-      {r:2.35,tilt:[1.12,-.55,.65],speed:.43,items:[["D","DOT","#eea0ff"],["⬡","LINK","#91a4ff"]]}
+      {r:1.72,tilt:[.48,.12,.18],speed:.24,items:[["Ξ","ETH","#61e9ff"],["◎","SOL","#b5a0ff"],["X","XRP","#79d9ff"]]},
+      {r:2.02,tilt:[-.28,.62,-.25],speed:-.18,items:[["P","POL","#b69aff"],["A","ADA","#65dfff"]]},
+      {r:1.88,tilt:[.88,-.38,.48],speed:.30,items:[["D","DOT","#eea0ff"],["⬡","LINK","#91a4ff"]]}
     ];
     const orbitObjects=[];
     for(const spec of specs){
@@ -68,8 +68,8 @@ if(host&&canvas){
       orbit.add(ring);
       const tokens=spec.items.map((item,index)=>{
         const material=new THREE.MeshBasicMaterial({map:tokenTexture(...item),transparent:true,side:THREE.DoubleSide,depthWrite:false});
-        const card=new THREE.Mesh(new THREE.PlaneGeometry(.68,.68),material);
-        orbit.add(card);
+        const card=new THREE.Mesh(new THREE.PlaneGeometry(.48,.48),material);
+        scene.add(card);
         return {card,angle:index*Math.PI*2/spec.items.length+.25};
       });
       orbitObjects.push({orbit,r:spec.r,speed:spec.speed,tokens});
@@ -92,13 +92,14 @@ if(host&&canvas){
           o.orbit.rotation.z+=dt*o.speed*.12;
           o.tokens.forEach(t=>{
             t.angle+=dt*o.speed;
-            t.card.position.set(Math.cos(t.angle)*o.r,Math.sin(t.angle)*o.r,0);
+            const p=o.orbit.localToWorld(new THREE.Vector3(Math.cos(t.angle)*o.r,Math.sin(t.angle)*o.r,0));
+            t.card.position.copy(p);
             t.card.quaternion.copy(camera.quaternion);
           });
         });
         requestAnimationFrame(frame);
       }else{
-        orbitObjects.forEach(o=>o.tokens.forEach(t=>{t.card.position.set(Math.cos(t.angle)*o.r,Math.sin(t.angle)*o.r,0);t.card.quaternion.copy(camera.quaternion);}));
+        orbitObjects.forEach(o=>o.tokens.forEach(t=>{const p=o.orbit.localToWorld(new THREE.Vector3(Math.cos(t.angle)*o.r,Math.sin(t.angle)*o.r,0));t.card.position.copy(p);t.card.quaternion.copy(camera.quaternion);}));
       }
       renderer.render(scene,camera);
     }

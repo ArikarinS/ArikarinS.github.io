@@ -12,3 +12,25 @@ const data=[{k:['exodus','experience','career','work history'],v:'At Exodus, wor
 function reply(t,who){const p=document.createElement('p');p.textContent=t;p.dataset.who=who;if(who==='user')p.style.marginLeft='auto';messages.append(p);messages.scrollTop=messages.scrollHeight}
 function ask(q){q=q.trim();if(!q)return;reply(q,'user');const l=q.toLowerCase(),a=data.find(x=>x.k.some(k=>l.includes(k)));reply(a?a.v:'I can answer questions about documented Exodus experience, crypto support, projects, Zendesk practice, skills and contact details. Try one of those topics.','bot')}
 $('#askform').addEventListener('submit',e=>{e.preventDefault();ask($('#question').value);$('#question').value=''});$$('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+
+
+// Subtle pointer-driven depth on project cards and the hero centerpiece.
+// Disabled for touch-first devices and users who request reduced motion.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  const tilt=(el,ev)=>{
+    const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(1000px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateY(-5px)`;
+  };
+  $$('.projects article').forEach(card=>{
+    card.addEventListener('pointermove',ev=>tilt(card,ev));
+    card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'));
+  });
+  const art=$('.hero-art');
+  if(art){
+    art.addEventListener('pointermove',ev=>{
+      const r=art.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+      art.style.setProperty('--pointer-x',x.toFixed(3));art.style.setProperty('--pointer-y',y.toFixed(3));
+    });
+    art.addEventListener('pointerleave',()=>{art.style.removeProperty('--pointer-x');art.style.removeProperty('--pointer-y')});
+  }
+}

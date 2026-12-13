@@ -2,7 +2,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 
 const host = document.querySelector("#earth-globe");
 const canvas = document.querySelector("#earth-canvas");
-if (host && canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (host && canvas) {
+  const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -90,20 +91,19 @@ if (host && canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").mat
     const clock=new THREE.Clock();
     let raf=0;
     const animate=()=>{
-      raf=requestAnimationFrame(animate);
+      if (motionAllowed) raf=requestAnimationFrame(animate);
       const t=clock.getDelta();
-      earth.rotation.y+=t*0.105;
+      earth.rotation.y+=motionAllowed ? t*0.105 + pointer.y*0.02 : 0;
       pointer.x+=(pointer.targetX-pointer.x)*0.035;
       pointer.y+=(pointer.targetY-pointer.y)*0.035;
       earthGroup.rotation.x=pointer.x;
-      earthGroup.rotation.y+=pointer.y*0.015;
       orbitGroup.rotation.y+=t*0.11;
       orbitGroup.rotation.x+=t*0.025;
       stars.rotation.y+=t*0.003;
       renderer.render(scene,camera);
     };
     animate();
-    document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);}else{clock.getDelta();animate();}});
+    if (motionAllowed) document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);}else{clock.getDelta();animate();}});
   } catch (error) {
     console.error("Earth renderer could not start:",error);
     host.classList.add("globe-fallback");

@@ -185,3 +185,17 @@
  transform:perspective(330px) rotateX(62deg) rotateZ(7deg) scale(1.15)}
 .terrain-front{bottom:-12px;z-index:2}
 @keyframes terrainFlow{from{translate:-1.5% 0}to{translate:1.5% -5px}}
+
+/* Three-dimensional hero scene */
+.hero{grid-template-columns:1.02fr .98fr;gap:22px}
+.isometric-scene{height:520px;min-width:0;position:relative;display:block;overflow:visible;isolation:isolate}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;outline:none}
+.scene-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 43%,var(--bg) 82%)}
+.scene-label{position:absolute;z-index:3;color:#8ba9b8;font: .55rem 'DM Mono',monospace;letter-spacing:.17em;white-space:nowrap}
+.scene-label span{color:#7e77d8}.scene-label-top{top:18px;right:8px}.scene-label-bottom{bottom:18px;left:50%;transform:translateX(-50%)}
+.scene-label-bottom i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55d4c4;box-shadow:0 0 12px #55d4c4;margin-right:8px}
+.scene-fallback{display:none}
+@media(max-width:1050px){.hero{grid-template-columns:1fr 1fr;gap:10px}.isometric-scene{height:450px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.isometric-scene{height:390px;margin:-5px -12px 0}.scene-label-top{right:20px}.scene-label-bottom{bottom:8px;font-size:.47rem}}
+@media(prefers-reduced-motion:reduce){#hero-canvas{animation:none}}
+body.light .scene-vignette{background:radial-gradient(ellipse at 50% 49%,transparent 43%,var(--bg) 82%)}

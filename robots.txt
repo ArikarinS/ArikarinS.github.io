@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arikarins.github.io/sitemap.xml

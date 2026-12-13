@@ -199,3 +199,8 @@
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.isometric-scene{height:390px;margin:-5px -12px 0}.scene-label-top{right:20px}.scene-label-bottom{bottom:8px;font-size:.47rem}}
 @media(prefers-reduced-motion:reduce){#hero-canvas{animation:none}}
 body.light .scene-vignette{background:radial-gradient(ellipse at 50% 49%,transparent 43%,var(--bg) 82%)}
+
+.scene-fallback{position:absolute;inset:0;z-index:1;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#123b50 0,transparent 68%)}
+.fallback-globe{width:min(48vw,280px);aspect-ratio:1;border-radius:50%;border:1px solid #75e9ed;background:repeating-linear-gradient(0deg,transparent 0 22px,#75e9ed35 23px 24px),repeating-linear-gradient(90deg,transparent 0 22px,#75e9ed35 23px 24px),radial-gradient(circle at 35% 28%,#4ab9b9,#0a304a 65%,#061322);box-shadow:0 0 60px #24c8d65c,inset -25px -15px 35px #020815}
+.fallback-orbit{position:absolute;width:90%;height:34%;border:1px solid #55d4c477;border-radius:50%;transform:rotate(-24deg)}
+.fallback-orbit.orbit-two{width:76%;height:52%;border-color:#8b7cff88;transform:rotate(55deg)}

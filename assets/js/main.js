@@ -68,65 +68,55 @@ document.addEventListener("click",event=>{
 })();
 
 
-/* Designed, low-density crypto network: curved routes, travelling particles and orbiting token marks. */
-(function initHeroCryptoNetwork(){
+/* Quiet flowing-line hero animation: no icons, nodes or particle effects. */
+(function initHeroFlowLines(){
   const hero=document.querySelector(".hero");
-  if(!hero||hero.querySelector(".hero-crypto-network"))return;
+  if(!hero||hero.querySelector(".hero-flow-lines"))return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const canvas=document.createElement("canvas");
-  canvas.className="hero-crypto-network";
+  canvas.className="hero-flow-lines";
   canvas.setAttribute("aria-hidden","true");
   hero.prepend(canvas);
   const ctx=canvas.getContext("2d",{alpha:true});
   if(!ctx)return;
   let w=0,h=0,dpr=1,raf=0,visible=true,last=0;
-  const routes=[
-    [[.30,.12],[.48,-.02],[.68,.22],[.83,.08]],
-    [[.24,.78],[.42,.56],[.62,.72],[.83,.48]],
-    [[.48,.98],[.58,.72],[.78,.86],[1.02,.62]],
-    [[.62,.05],[.76,.25],[.91,.18],[1.04,.30]],
-    [[.28,.40],[.46,.24],[.64,.42],[.80,.32]],
-    [[.70,.98],[.80,.72],[.92,.80],[1.05,.68]]
+  const strands=[
+    {y:.13,a:.075,p:.2,s:.000018,c:"rgba(89,178,220,.20)"},
+    {y:.25,a:.10,p:1.1,s:"-.000014",c:"rgba(69,203,202,.19)"},
+    {y:.39,a:.065,p:2.2,s:.000012,c:"rgba(113,151,231,.17)"},
+    {y:.55,a:.09,p:3.4,s:"-.000016",c:"rgba(61,193,202,.20)"},
+    {y:.70,a:.07,p:4.1,s:.000013,c:"rgba(103,151,224,.17)"},
+    {y:.84,a:.085,p:5.2,s:"-.000011",c:"rgba(62,190,194,.16)"}
   ];
-  const curve=(pts,t)=>{
-    const mt=1-t;
-    return {
-      x:mt*mt*mt*pts[0][0]*w+3*mt*mt*t*pts[1][0]*w+3*mt*t*t*pts[2][0]*w+t*t*t*pts[3][0]*w,
-      y:mt*mt*mt*pts[0][1]*h+3*mt*mt*t*pts[1][1]*h+3*mt*t*t*pts[2][1]*h+t*t*t*pts[3][1]*h
-    };
-  };
   function resize(){
     const r=hero.getBoundingClientRect();
-    w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,1.5);
+    w=r.width;h=r.height;dpr=Math.min(window.devicePixelRatio||1,1.5);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function draw(time){
+  function draw(t){
     ctx.clearRect(0,0,w,h);
-    routes.forEach((pts,index)=>{
+    strands.forEach((line,i)=>{
+      const phase=t*Number(line.s)+line.p;
+      const y=line.y*h;
       ctx.beginPath();
-      ctx.moveTo(pts[0][0]*w,pts[0][1]*h);
-      ctx.bezierCurveTo(pts[1][0]*w,pts[1][1]*h,pts[2][0]*w,pts[2][1]*h,pts[3][0]*w,pts[3][1]*h);
-      ctx.setLineDash(index%2?[2,7]:[1,5]);
-      ctx.lineWidth=1;
-      ctx.strokeStyle=index%2?"rgba(107,143,255,.18)":"rgba(61,205,210,.2)";
-      ctx.stroke();ctx.setLineDash([]);
-      for(let k=0;k<3;k++){
-        const t=((time*.000035*(1+k*.13)+index*.19+k*.31)%1);
-        const p=curve(pts,t);
-        const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,8);
-        glow.addColorStop(0,"rgba(105,224,235,.72)");
-        glow.addColorStop(1,"rgba(105,224,235,0)");
-        ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="rgba(132,225,255,.95)";ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();
-      }
-      [0,.5,1].forEach(t=>{
-        const p=curve(pts,t);
-        ctx.fillStyle="rgba(85,204,214,.45)";
-        ctx.beginPath();ctx.arc(p.x,p.y,t===.5?2:1.4,0,Math.PI*2);ctx.fill();
-      });
+      ctx.moveTo(w*.28,y+Math.sin(phase)*line.a*h);
+      ctx.bezierCurveTo(
+        w*.48,y+Math.sin(phase+1.2)*line.a*h*1.3,
+        w*.72,y+Math.sin(phase+2.4)*line.a*h*1.5,
+        w*1.04,y+Math.sin(phase+3.5)*line.a*h
+      );
+      const grad=ctx.createLinearGradient(w*.25,0,w,0);
+      grad.addColorStop(0,"rgba(64,170,194,0)");
+      grad.addColorStop(.35,line.c);
+      grad.addColorStop(1,"rgba(111,151,232,.12)");
+      ctx.strokeStyle=grad;
+      ctx.lineWidth=i%3===0?1.05:.75;
+      ctx.setLineDash([150,360]);
+      ctx.lineDashOffset=-(t*.018*(i%2?-.8:1)+i*95);
+      ctx.stroke();
+      ctx.setLineDash([]);
     });
-
   }
   function animate(t){
     if(!visible){raf=0;return}

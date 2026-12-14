@@ -322,15 +322,15 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
 @keyframes snow-fall{0%{transform:translate3d(0,-4vh,0) rotate(0)}50%{transform:translate3d(var(--sway),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--sway)*-.55),108vh,0) rotate(360deg)}}
 
 
-/* Flowing line layer for the hero background. */
+/* Subtle multidirectional particle-network overlay. */
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .hero-flow-lines{
   position:absolute;inset:0;width:100%;height:100%;z-index:0;
-  pointer-events:none;opacity:.9;
-  mask-image:linear-gradient(90deg,transparent 8%,rgba(0,0,0,.15) 28%,#000 60%,#000 100%);
+  pointer-events:none;opacity:.76;
+  mask-image:linear-gradient(90deg,transparent 5%,rgba(0,0,0,.12) 26%,#000 58%,#000 100%);
 }
 .hero-copy{position:relative;z-index:2}
 @media(max-width:680px){
-  .hero-flow-lines{opacity:.55;mask-image:linear-gradient(180deg,transparent 0%,#000 25%,#000 100%)}
+  .hero-flow-lines{opacity:.48;mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 100%)}
 }
 @media(prefers-reduced-motion:reduce){.hero-flow-lines{display:none}}

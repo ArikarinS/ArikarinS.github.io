@@ -376,3 +376,27 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
 }
 .social-icon-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Homepage evidence strip: Zendesk practice progress. */
+.zendesk-progress{
+  margin:0 0 28px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--panel) 94%,var(--violet)),var(--panel));
+}
+.zendesk-progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.zendesk-progress-heading h3{margin:5px 0 4px;font-size:1.25rem;letter-spacing:-.035em}
+.zendesk-progress-heading p:not(.project-type){margin:0;color:var(--muted);font-size:.86rem;max-width:650px}
+.zendesk-progress-heading>a{white-space:nowrap;color:var(--teal)}
+.zendesk-progress-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.zendesk-progress-items>div{display:grid;gap:5px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg-soft) 78%,transparent)}
+.zendesk-progress-items span{font-size:.65rem;color:var(--violet)}
+.zendesk-progress-items strong{font-size:.9rem}
+.zendesk-progress-items small{font-size:.75rem;color:var(--muted);line-height:1.5}
+.skills-note,.project-disclaimer{font-size:.78rem!important;color:var(--muted)!important;line-height:1.6}
+.skills-note{margin-top:12px!important;padding-left:12px;border-left:2px solid var(--teal)}
+.project-disclaimer{margin-top:-5px!important}
+@media(max-width:680px){
+  .zendesk-progress{padding:19px}
+  .zendesk-progress-heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .zendesk-progress-items{grid-template-columns:1fr}
+}

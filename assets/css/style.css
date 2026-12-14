@@ -336,96 +336,13 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
 @media(prefers-reduced-motion:reduce){.hero-flow-lines{display:none}}
 
 
-.contact-panel{isolation:isolate}
-.contact-particle-field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.68}
-.contact-panel>*:not(.contact-particle-field){position:relative;z-index:1}
-@media(max-width:680px){
-  #experience .timeline{padding-left:17px}
-  #experience .timeline-trigger::before{left:-20px}
-  #experience .timeline::before{left:2px}
-  #experience .timeline::after{left:0}
-}
-@media(prefers-reduced-motion:reduce){
-  #experience .timeline::after{animation:none;display:none}
-}
-
-
-/* Centered career timeline: keep the static spine visible and animate a highlight over it. */
-#experience .timeline{
-  border-top:0;
-  position:relative;
-  padding:0;
-}
-#experience .timeline::before{
-  content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
-  transform:translateX(-50%);
-  background:linear-gradient(180deg,transparent 0%,var(--line) 4%,var(--line) 96%,transparent 100%);
-  opacity:1;z-index:0;
-}
-#experience .timeline::after{
-  content:"";position:absolute;left:50%;top:0;width:2px;height:105px;
-  transform:translateX(-50%);
-  background:linear-gradient(180deg,transparent,var(--teal),var(--blue),transparent);
-  filter:drop-shadow(0 0 5px var(--teal));
-  animation:career-spine-travel 7s linear infinite;
-  pointer-events:none;z-index:1;
-}
-@keyframes career-spine-travel{
-  0%{top:0;opacity:0}
-  8%{opacity:1}
-  92%{opacity:1}
-  100%{top:calc(100% - 105px);opacity:0}
-}
-#experience .timeline-item{
-  padding:0;position:relative;z-index:2;
-  border-bottom:1px solid var(--line);
-}
-#experience .timeline-item::before{display:none}
-#experience .timeline-trigger{
-  position:relative;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:8px;text-align:center;
-  padding:32px 44px 26px;min-height:112px;
-}
-#experience .timeline-date{
-  display:block;text-align:center;position:relative;
-  padding-top:13px;font-size:.61rem;letter-spacing:.1em;
-}
-#experience .timeline-date::before{
-  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:7px;height:7px;border-radius:50%;
-  background:var(--bg-soft);border:1px solid var(--teal);
-  box-shadow:0 0 0 4px var(--bg-soft),0 0 10px color-mix(in srgb,var(--teal) 55%,transparent);
-}
-#experience .timeline-trigger strong{max-width:760px;text-align:center}
-#experience .timeline-plus{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
-#experience .timeline-content{
-  max-width:760px;margin:0 auto;padding:0 28px 30px;
-  text-align:left;position:relative;z-index:2;
-}
-#experience .timeline-content h4{text-align:left}
-#experience .timeline-content ul{max-width:100%}
-#experience .timeline-content[hidden]{display:none}
-#experience .timeline-item:last-child{border-bottom:0}
+/* Keep the contact network above its panel background and behind the content. */
 .contact-panel{isolation:isolate}
 .contact-panel:before,.contact-panel:after{z-index:0}
-.contact-particle-field{
-  position:absolute;inset:0;width:100%;height:100%;
-  z-index:1;pointer-events:none;opacity:1;
-}
+.contact-particle-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
 .contact-panel>*:not(.contact-particle-field){position:relative;z-index:2}
-@media(max-width:680px){
-  #experience .timeline-trigger{padding:29px 30px 22px;min-height:105px}
-  #experience .timeline-trigger strong{font-size:.84rem}
-  #experience .timeline-content{padding:0 8px 24px}
-  #experience .timeline-plus{right:2px}
-}
-@media(prefers-reduced-motion:reduce){
-  #experience .timeline::after{animation:none;display:none}
-}
 
-
-
-/* Animated highlight travels over the original timeline spine. Layout remains unchanged. */
+/* Animated highlight travels over the original, left-aligned timeline spine. */
 #experience .timeline{position:relative}
 #experience .timeline::after{
   content:"";position:absolute;left:0;top:0;width:2px;height:76px;
@@ -443,3 +360,4 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
 @media(prefers-reduced-motion:reduce){
   #experience .timeline::after{animation:none;display:none}
 }
+

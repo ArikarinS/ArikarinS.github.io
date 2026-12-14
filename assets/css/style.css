@@ -320,11 +320,3 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
 .holiday-snow{position:fixed;inset:0;z-index:14;overflow:hidden;pointer-events:none}
 .holiday-snowflake{position:absolute;top:-24px;left:var(--x);color:#eaf7ff;font-size:var(--size);line-height:1;opacity:var(--opacity);text-shadow:0 0 9px #bceaff88;animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}
 @keyframes snow-fall{0%{transform:translate3d(0,-4vh,0) rotate(0)}50%{transform:translate3d(var(--sway),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--sway)*-.55),108vh,0) rotate(360deg)}}
-
-
-
-/* Animated network layer: restrained, low-motion tech ambience. */
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.hero-network-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
-.hero-copy{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.hero-network-canvas{display:none}}

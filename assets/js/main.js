@@ -68,8 +68,9 @@ document.addEventListener("click",event=>{
 })();
 
 
-/* Quiet flowing-line hero animation: no icons, nodes or particle effects. */
-(function initHeroFlowLines(){
+/* Multidirectional particle network inspired by the Terra Wallet reference.
+   Original canvas implementation: drifting points, dynamic links and soft signal trails. */
+(function initHeroParticleNetwork(){
   const hero=document.querySelector(".hero");
   if(!hero||hero.querySelector(".hero-flow-lines"))return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -80,47 +81,76 @@ document.addEventListener("click",event=>{
   const ctx=canvas.getContext("2d",{alpha:true});
   if(!ctx)return;
   let w=0,h=0,dpr=1,raf=0,visible=true,last=0;
-  const strands=[
-    {y:.13,a:.075,p:.2,s:.000018,c:"rgba(89,178,220,.20)"},
-    {y:.25,a:.10,p:1.1,s:"-.000014",c:"rgba(69,203,202,.19)"},
-    {y:.39,a:.065,p:2.2,s:.000012,c:"rgba(113,151,231,.17)"},
-    {y:.55,a:.09,p:3.4,s:"-.000016",c:"rgba(61,193,202,.20)"},
-    {y:.70,a:.07,p:4.1,s:.000013,c:"rgba(103,151,224,.17)"},
-    {y:.84,a:.085,p:5.2,s:"-.000011",c:"rgba(62,190,194,.16)"}
-  ];
+  const particles=[];
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  function seed(){
+    particles.length=0;
+    const count=Math.max(26,Math.min(54,Math.round(w/24)));
+    for(let i=0;i<count;i++){
+      const angle=rand(0,Math.PI*2),speed=rand(.10,.28);
+      particles.push({
+        x:rand(w*.28,w),y:rand(0,h),
+        vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        ax:rand(-.004,.004),ay:rand(-.004,.004),
+        r:rand(.7,1.55),phase:rand(0,Math.PI*2),
+        pulse:rand(.55,1)
+      });
+    }
+  }
   function resize(){
     const r=hero.getBoundingClientRect();
     w=r.width;h=r.height;dpr=Math.min(window.devicePixelRatio||1,1.5);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    seed();
   }
   function draw(t){
     ctx.clearRect(0,0,w,h);
-    strands.forEach((line,i)=>{
-      const phase=t*Number(line.s)+line.p;
-      const y=line.y*h;
+    // Each point has its own velocity and gently changing heading.
+    particles.forEach((p,i)=>{
+      p.vx+=p.ax+Math.sin(t*.00022+p.phase)*.0018;
+      p.vy+=p.ay+Math.cos(t*.00019+p.phase)*.0018;
+      const speed=Math.hypot(p.vx,p.vy),max=.34;
+      if(speed>max){p.vx=p.vx/speed*max;p.vy=p.vy/speed*max}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<w*.25||p.x>w+4)p.vx*=-1;
+      if(p.y<4||p.y>h-4)p.vy*=-1;
+      p.x=Math.max(w*.25,Math.min(w,p.x));
+      p.y=Math.max(2,Math.min(h-2,p.y));
+    });
+    // Draw short-lived links only between nearby points, so the network reshapes naturally.
+    const linkDistance=Math.min(142,Math.max(92,w*.19));
+    for(let i=0;i<particles.length;i++){
+      const a=particles[i];
+      for(let j=i+1;j<particles.length;j++){
+        const b=particles[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+        if(d<linkDistance){
+          const alpha=(1-d/linkDistance)*.19;
+          ctx.strokeStyle="rgba(75,177,207,"+alpha+")";
+          ctx.lineWidth=.65;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    // Tiny nodes and occasional moving signal glints; no icons or large glowing orbs.
+    particles.forEach((p,i)=>{
+      const shimmer=.55+.45*Math.sin(t*.0011+p.phase);
       ctx.beginPath();
-      ctx.moveTo(w*.28,y+Math.sin(phase)*line.a*h);
-      ctx.bezierCurveTo(
-        w*.48,y+Math.sin(phase+1.2)*line.a*h*1.3,
-        w*.72,y+Math.sin(phase+2.4)*line.a*h*1.5,
-        w*1.04,y+Math.sin(phase+3.5)*line.a*h
-      );
-      const grad=ctx.createLinearGradient(w*.25,0,w,0);
-      grad.addColorStop(0,"rgba(64,170,194,0)");
-      grad.addColorStop(.35,line.c);
-      grad.addColorStop(1,"rgba(111,151,232,.12)");
-      ctx.strokeStyle=grad;
-      ctx.lineWidth=i%3===0?1.05:.75;
-      ctx.setLineDash([150,360]);
-      ctx.lineDashOffset=-(t*.018*(i%2?-.8:1)+i*95);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.fillStyle="rgba(105,205,224,"+(.32+shimmer*.34)+")";
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+      if(i%5===0){
+        const tail=7;
+        ctx.beginPath();
+        ctx.strokeStyle="rgba(115,190,226,"+(.12+shimmer*.12)+")";
+        ctx.lineWidth=.7;
+        ctx.moveTo(p.x-p.vx*tail*3,p.y-p.vy*tail*3);
+        ctx.lineTo(p.x,p.y);ctx.stroke();
+      }
     });
   }
   function animate(t){
     if(!visible){raf=0;return}
-    if(t-last>32){draw(t);last=t}
+    if(t-last>30){draw(t);last=t}
     raf=requestAnimationFrame(animate);
   }
   const observer=new IntersectionObserver(entries=>{

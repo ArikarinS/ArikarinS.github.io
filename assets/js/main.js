@@ -88,13 +88,6 @@ document.addEventListener("click",event=>{
     [[.28,.40],[.46,.24],[.64,.42],[.80,.32]],
     [[.70,.98],[.80,.72],[.92,.80],[1.05,.68]]
   ];
-  const tokens=[
-    {x:.34,y:.20,s:15,g:"₿",c:"#e9ad68",p:.4},
-    {x:.76,y:.15,s:13,g:"Ξ",c:"#91a9ff",p:1.7},
-    {x:.91,y:.40,s:12,g:"◎",c:"#63d9ca",p:2.4},
-    {x:.57,y:.86,s:13,g:"◈",c:"#a99aff",p:.9},
-    {x:.98,y:.72,s:11,g:"₿",c:"#e9ad68",p:2.9}
-  ];
   const curve=(pts,t)=>{
     const mt=1-t;
     return {
@@ -133,20 +126,7 @@ document.addEventListener("click",event=>{
         ctx.beginPath();ctx.arc(p.x,p.y,t===.5?2:1.4,0,Math.PI*2);ctx.fill();
       });
     });
-    tokens.forEach(token=>{
-      const bob=Math.sin(time*.00045+token.p)*4;
-      const x=token.x*w,y=token.y*h+bob;
-      const radius=token.s;
-      ctx.save();
-      ctx.shadowColor=token.c;ctx.shadowBlur=13;
-      ctx.fillStyle="rgba(12,25,39,.88)";
-      ctx.strokeStyle=token.c+"99";ctx.lineWidth=1;
-      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
-      ctx.shadowBlur=0;
-      ctx.fillStyle=token.c;ctx.font="600 "+(radius*.95)+"px system-ui,sans-serif";
-      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(token.g,x,y+.5);
-      ctx.restore();
-    });
+
   }
   function animate(t){
     if(!visible){raf=0;return}

@@ -87,7 +87,7 @@ document.addEventListener("click",event=>{
     particles.length=0;
     const count=Math.max(26,Math.min(54,Math.round(w/24)));
     for(let i=0;i<count;i++){
-      const angle=rand(0,Math.PI*2),speed=rand(reducedMotion?.035:.10,reducedMotion?.08:.28);
+      const angle=rand(0,Math.PI*2),speed=rand(reducedMotion ? 0.035 : 0.10,reducedMotion ? 0.08 : 0.28);
       particles.push({
         x:rand(w*.28,w),y:rand(0,h),
         vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
@@ -110,7 +110,7 @@ document.addEventListener("click",event=>{
     particles.forEach((p,i)=>{
       p.vx+=p.ax+Math.sin(t*.00022+p.phase)*.0018;
       p.vy+=p.ay+Math.cos(t*.00019+p.phase)*.0018;
-      const speed=Math.hypot(p.vx,p.vy),max=reducedMotion?.10:.34;
+      const speed=Math.hypot(p.vx,p.vy),max=reducedMotion ? 0.10 : 0.34;
       if(speed>max){p.vx=p.vx/speed*max;p.vy=p.vy/speed*max}
       p.x+=p.vx;p.y+=p.vy;
       if(p.x<w*.25||p.x>w+4)p.vx*=-1;

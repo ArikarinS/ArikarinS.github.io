@@ -334,3 +334,48 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
   .hero-flow-lines{opacity:.48;mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 100%)}
 }
 @media(prefers-reduced-motion:reduce){.hero-flow-lines{display:none}}
+
+
+/* Experience timeline spine with a travelling highlight. */
+#experience .timeline{position:relative;padding-left:22px}
+#experience .timeline::before{
+  content:"";position:absolute;left:3px;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,var(--line) 7%,var(--line) 93%,transparent);
+}
+#experience .timeline::after{
+  content:"";position:absolute;left:1px;top:-18%;width:5px;height:76px;
+  background:linear-gradient(180deg,transparent,var(--teal),var(--blue),transparent);
+  filter:drop-shadow(0 0 5px #62d9ca);
+  animation:experience-line-travel 5.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes experience-line-travel{
+  0%{transform:translateY(0);opacity:0}
+  12%{opacity:1}
+  82%{opacity:1}
+  100%{transform:translateY(calc(100% + 340px));opacity:0}
+}
+#experience .timeline-trigger,#experience .timeline-content{position:relative}
+#experience .timeline-trigger::before{
+  content:"";position:absolute;left:-25px;top:50%;width:6px;height:6px;
+  transform:translateY(-50%);border-radius:50%;background:var(--bg-soft);
+  border:1px solid color-mix(in srgb,var(--teal) 65%,var(--line));
+  box-shadow:0 0 8px color-mix(in srgb,var(--teal) 30%,transparent);
+}
+#experience .timeline-item:first-child .timeline-trigger::before{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+/* Scroll-triggered count-up figures. */
+.proof-strip strong{font-variant-numeric:tabular-nums;min-width:3ch}
+.proof-strip strong.counting{text-shadow:0 0 18px color-mix(in srgb,var(--teal) 30%,transparent)}
+/* Matching subtle particle field in the closing contact panel. */
+.contact-panel{isolation:isolate}
+.contact-particle-field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.68}
+.contact-panel>*:not(.contact-particle-field){position:relative;z-index:1}
+@media(max-width:680px){
+  #experience .timeline{padding-left:17px}
+  #experience .timeline-trigger::before{left:-20px}
+  #experience .timeline::before{left:2px}
+  #experience .timeline::after{left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #experience .timeline::after{animation:none;display:none}
+}

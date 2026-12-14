@@ -162,3 +162,104 @@ document.addEventListener("click",event=>{
   window.addEventListener("resize",resize,{passive:true});
   resize();raf=requestAnimationFrame(animate);
 })();
+
+
+/* Count the three verified career metrics when their strip enters the viewport. */
+(function initMetricCounters(){
+  const counters=[...document.querySelectorAll(".proof-strip [data-count]")];
+  if(!counters.length)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const el=entry.target;
+      if(el.dataset.counted==="true"){observer.unobserve(el);return}
+      el.dataset.counted="true";
+      const target=Number(el.dataset.count),suffix=el.dataset.suffix||"";
+      if(reduced){el.textContent=target+suffix;observer.unobserve(el);return}
+      el.classList.add("counting");
+      const duration=1450,start=performance.now();
+      function tick(now){
+        const progress=Math.min(1,(now-start)/duration);
+        const eased=1-Math.pow(1-progress,3);
+        el.textContent=Math.round(target*eased)+suffix;
+        if(progress<1)requestAnimationFrame(tick);
+        else{el.textContent=target+suffix;el.classList.remove("counting");observer.unobserve(el)}
+      }
+      requestAnimationFrame(tick);
+    });
+  },{threshold:.55});
+  counters.forEach(el=>observer.observe(el));
+})();
+
+/* Reuse the portfolio's quiet multidirectional particle network in the final contact panel. */
+(function initContactParticles(){
+  const panel=document.querySelector(".contact-panel");
+  if(!panel||panel.querySelector(".contact-particle-field"))return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const canvas=document.createElement("canvas");
+  canvas.className="contact-particle-field";
+  canvas.setAttribute("aria-hidden","true");
+  panel.prepend(canvas);
+  const ctx=canvas.getContext("2d",{alpha:true});
+  if(!ctx)return;
+  let w=0,h=0,dpr=1,raf=0,visible=false,last=0;
+  const points=[];
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  function resize(){
+    const r=panel.getBoundingClientRect();w=r.width;h=r.height;
+    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    points.length=0;
+    const count=Math.max(18,Math.min(32,Math.round(w/30)));
+    for(let i=0;i<count;i++){
+      const angle=rand(0,Math.PI*2),speed=rand(.08,.2);
+      points.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        ax:rand(-.002,.002),ay:rand(-.002,.002),r:rand(.55,1.25),phase:rand(0,6.28)});
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    points.forEach(p=>{
+      p.vx+=p.ax+Math.sin(t*.0002+p.phase)*.0012;
+      p.vy+=p.ay+Math.cos(t*.00018+p.phase)*.0012;
+      const v=Math.hypot(p.vx,p.vy);
+      if(v>.25){p.vx=p.vx/v*.25;p.vy=p.vy/v*.25}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;
+      if(p.y<0||p.y>h)p.vy*=-1;
+      p.x=Math.max(0,Math.min(w,p.x));p.y=Math.max(0,Math.min(h,p.y));
+    });
+    const max=115;
+    for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+      const a=points[i],b=points[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<max){
+        ctx.strokeStyle="rgba(91,174,213,"+((1-d/max)*.15)+")";
+        ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+    points.forEach((p,i)=>{
+      const alpha=.35+.3*(.5+.5*Math.sin(t*.001+p.phase));
+      ctx.fillStyle="rgba(111,202,226,"+alpha+")";
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+      if(i%6===0){
+        ctx.strokeStyle="rgba(119,190,226,.17)";ctx.lineWidth=.65;
+        ctx.beginPath();ctx.moveTo(p.x-p.vx*18,p.y-p.vy*18);ctx.lineTo(p.x,p.y);ctx.stroke();
+      }
+    });
+  }
+  function animate(t){
+    if(!visible){raf=0;return}
+    if(t-last>32){draw(t);last=t}
+    raf=requestAnimationFrame(animate);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    visible=entries[0].isIntersecting;
+    if(visible&&!raf)raf=requestAnimationFrame(animate);
+    if(!visible&&raf){cancelAnimationFrame(raf);raf=0}
+  });
+  observer.observe(panel);
+  window.addEventListener("resize",resize,{passive:true});
+  resize();
+})();

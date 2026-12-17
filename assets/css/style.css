@@ -400,3 +400,7 @@ body.light .feature-card,body.light .skills-grid article,body.light .project-car
   .zendesk-progress-heading{align-items:flex-start;flex-direction:column;gap:12px}
   .zendesk-progress-items{grid-template-columns:1fr}
 }
+
+
+/* Resume download action */
+.button-download{border:1px solid var(--teal);color:var(--text);background:linear-gradient(110deg,#102a35,#171d35);box-shadow:inset 0 0 0 1px #36c9cf18}.button-download:hover{border-color:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 8px 28px #36c9cf20}.button-download span{color:var(--teal)}
